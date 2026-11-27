@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartas Avulsas MTG</title>
+<meta name="description" content="Catálogo de cartas avulsas de Magic: The Gathering com preços baseados no TCGplayer. Monte seu carrinho e peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f1f3f8;--panel:#fbfcfe;--ink:#161c2c;--muted:#5b6479;--line:#d4dae6;--gold:#8a6410;--gold-bg:#f3e6c2;--accent:#1f4fa8;--accent-ink:#fff;--ok:#1f6f55;--bad:#b3412b;
+--shadow:0 1px 2px rgba(22,28,44,.08),0 8px 20px rgba(22,28,44,.10);
+--f-display:"Marcellus",Georgia,serif;--f-body:"Figtree",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--panel:#141b2e;--ink:#e8ecf5;--muted:#93a0ba;--line:#26304a;--gold:#e0b658;--gold-bg:#3a2f12;--accent:#7aa5f0;--accent-ink:#0d1220;--ok:#6fd1a8;--bad:#ee8a73;--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 26px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--panel:#141b2e;--ink:#e8ecf5;--muted:#93a0ba;--line:#26304a;--gold:#e0b658;--gold-bg:#3a2f12;--accent:#7aa5f0;--accent-ink:#0d1220;--ok:#6fd1a8;--bad:#ee8a73;--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 26px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px))}
+.top-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--f-display);font-size:24px;line-height:1;white-space:nowrap}
+.brand small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.search{flex:1;min-width:0;position:relative}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);padding:0 16px 0 40px}
+.search svg{position:absolute;left:14px;top:12px;width:18px;height:18px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.cartbtn .badge{background:var(--gold);color:var(--bg);font-family:var(--f-mono);font-size:12px;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.cartbtn .tot{font-family:var(--f-mono);font-size:13px}
+.filtbtn{display:none}
+.layout{max-width:1400px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.filters{position:sticky;top:78px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:18px}
+.fg h3{margin:0 0 8px;font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip i{font-style:normal;font-family:var(--f-mono);font-size:11px;opacity:.7}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.35);display:inline-block}
+.dot.W{background:#f6f1d3}.dot.U{background:#4a90d9}.dot.B{background:#3b3340}.dot.R{background:#d9503f}.dot.G{background:#3f9a5b}.dot.C{background:#b8bcc4}.dot.M{background:linear-gradient(90deg,#e8c24a,#d9503f)}
+.range{display:flex;gap:8px;align-items:center}
+.range input{width:100%;min-width:0;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+.fclear{align-self:flex-start}
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-right:auto}
+.sortbar select{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.active .chip{background:var(--gold-bg);border-color:transparent;min-height:30px;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.imgb{position:relative;aspect-ratio:488/680;border-radius:9px;overflow:hidden;background:var(--line);border:0;padding:0;display:block;width:100%;box-shadow:var(--shadow)}
+.imgb img{display:block;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(13,18,32,.82);color:#fff}
+.tag.foil{left:6px;top:6px;background:linear-gradient(90deg,#7a5bd6,#2aa6b8)}
+.tag.qty{right:6px;top:6px}
+.cname{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.csub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.prow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.price{display:flex;flex-direction:column;line-height:1.15}
+.price b{font-family:var(--f-display);font-weight:400;font-size:21px}
+.price s{text-decoration:none;font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.price.none b{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.add:disabled{background:var(--line);color:var(--muted);cursor:default}
+.add svg{width:20px;height:20px}
+.empty{padding:48px 16px;text-align:center;color:var(--muted)}
+.more{display:flex;justify-content:center;margin-top:24px}
+.scrim{position:fixed;inset:0;background:rgba(5,8,16,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);z-index:50;transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:24px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.items{flex:1;overflow:auto;padding:8px 16px;margin:0;list-style:none}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;aspect-ratio:488/680;object-fit:cover;border-radius:5px;background:var(--line)}
+.it .nm{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.it .sb{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.qtyc{display:inline-flex;align-items:center;gap:2px;margin-top:6px}
+.qtyc button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:16px;line-height:1}
+.qtyc output{min-width:28px;text-align:center;font-family:var(--f-mono);font-size:14px}
+.it .lp{text-align:right;font-family:var(--f-mono);font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.it .rm{border:0;background:none;color:var(--bad);font-size:12px;text-decoration:underline;min-height:32px;padding:0}
+.df{border-top:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.tl{display:flex;justify-content:space-between;align-items:baseline}
+.tl span{color:var(--muted)}
+.tl b{font-family:var(--f-display);font-weight:400;font-size:30px}
+.tl small{display:block;text-align:right;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.dfa{display:flex;gap:8px;flex-wrap:wrap}
+.dfa .btn{flex:1 1 150px}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;padding:20px;position:relative}
+.mbox img{width:100%;border-radius:12px;box-shadow:var(--shadow);aspect-ratio:488/680;background:var(--line)}
+.mbox h2{margin:0 0 4px;font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.15;padding-right:40px}
+.mbox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:14px}
+.mbox dt{color:var(--muted)}.mbox dd{margin:0}
+.mbox .x{position:absolute;right:12px;top:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:70;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1400px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer p{max-width:80ch;margin:0 0 6px}
+@media (max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .filtbtn{display:inline-flex}
+ .filters{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:82vh;z-index:50;border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .22s ease;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .filters.on{transform:none}
+ .brand small{display:none}
+ .cartbtn .tot{display:none}
+ .mbox{grid-template-columns:minmax(0,1fr)}
+ .mbox img{max-width:260px;margin:0 auto}
+}
+@media (max-width:520px){
+ .brand{font-size:19px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:8px}
+ .price b{font-size:18px}
+ .top-in{gap:8px}
+ .filtbtn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+ <div class="brand">Cartas Avulsas<small>Magic: The Gathering</small></div>
+ <label class="search"><span class="sr">Buscar carta por nome</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Buscar por nome (português ou inglês)" autocomplete="off"></label>
+ <button class="btn filtbtn" id="openF" type="button" aria-label="Abrir filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtros</span></button>
+ <button class="btn cartbtn" id="openC" type="button" aria-label="Abrir carrinho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="badge" id="badge">0</span><span class="tot" id="topTot">R$ 0,00</span></button>
+</div></header>
+
+<main class="layout">
+ <aside class="filters" id="filters" aria-label="Filtros">
+  <div class="dh" style="padding:0;border:0;display:none" id="fhead"><h2 style="font-size:20px">Filtros</h2><button class="x" id="closeF" type="button" aria-label="Fechar filtros">&times;</button></div>
+  <div class="fg"><h3>Tipo</h3><div class="chips" id="fType"></div></div>
+  <div class="fg"><h3>Cor</h3><div class="chips" id="fColor"></div></div>
+  <div class="fg"><h3>Custo de mana</h3><div class="chips" id="fMana"></div></div>
+  <div class="fg"><h3>Preço (R$)</h3><div class="range"><input id="pMin" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Mín" aria-label="Preço mínimo"><span>até</span><input id="pMax" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Máx" aria-label="Preço máximo"></div></div>
+  <div class="fg"><h3>Raridade</h3><div class="chips" id="fRar"></div></div>
+  <div class="fg"><h3>Acabamento</h3><div class="chips" id="fFoil"></div></div>
+  <button class="btn sm fclear" id="clear" type="button">Limpar filtros</button>
+ </aside>
+ <section aria-live="polite">
+  <div class="sortbar"><span class="count" id="count"></span>
+   <label><span class="sr">Ordenar por</span><select id="sort">
+    <option value="name">Nome (A–Z)</option>
+    <option value="pdesc">Maior preço</option>
+    <option value="pasc">Menor preço</option>
+    <option value="cmcasc">Menor custo de mana</option>
+    <option value="cmcdesc">Maior custo de mana</option>
+   </select></label></div>
+  <div class="active" id="active"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Nenhuma carta com esses filtros. Tente afrouxar a busca.</div>
+  <div class="more"><button class="btn" id="more" type="button" hidden>Mostrar mais cartas</button></div>
+ </section>
+</main>
+<footer>
+ <p id="priceNote"></p>
+ <p>Os preços são de referência. A disponibilidade e o valor final são confirmados por mensagem antes de fechar o pedido.</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+ <div class="dh"><h2>Seu carrinho</h2><button class="x" id="closeC" type="button" aria-label="Fechar carrinho">&times;</button></div>
+ <ul class="items" id="items"></ul>
+ <div class="df">
+  <div class="tl"><span>Total</span><div><b id="total">R$ 0,00</b><small id="totalUsd"></small></div></div>
+  <p class="note" id="cartNote"></p>
+  <div class="dfa">
+   <button class="btn primary" id="wa" type="button">Pedir pelo WhatsApp</button>
+   <button class="btn" id="copy" type="button">Copiar lista</button>
+  </div>
+  <button class="btn sm" id="empt" type="button" style="align-self:flex-start">Esvaziar carrinho</button>
+ </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes da carta"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var CFG=window.CONFIG,DATA=window.CATALOG,RATE=CFG.rate||5;if(!DATA||!DATA.length){document.body.insertAdjacentHTML("afterbegin","<p style=\"padding:24px\">Não consegui carregar o catálogo (data.js).</p>")}
+var COLORS=[["W","Branco"],["U","Azul"],["B","Preto"],["R","Vermelho"],["G","Verde"],["C","Incolor"],["M","Multicolor"]];
+var TYPES=["Criatura","Criatura Lendária","Planeswalker","Mágica Instantânea","Feitiço","Encantamento","Artefato","Terreno","Token"];
+var MANA=[0,1,2,3,4,5,6,7];
+var RAR=["Comum","Incomum","Rara","Mítica"];
+var PAGE=60;
+var $=function(s){return document.querySelector(s)};
+var F={q:"",type:{},color:{},mana:{},rar:{},foil:{},min:null,max:null};
+var sort="name",shown=PAGE,cart={};
+var brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+var usdF=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function brlOf(p){return p==null?null:Math.round(p*RATE*100)/100}
+function img(c,size){return "https://cards.scryfall.io/"+size+"/front/"+c.g[0]+"/"+c.g[1]+"/"+c.g+".jpg"}
+function colorsOf(c){var s=c.cl||"";if(!s)return["C"];var a=s.split("");if(a.length>1)a.push("M");return a}
+function manaBucket(c){return Math.min(c.m,7)}
+DATA.forEach(function(c,i){c._i=i;c._s=norm(c.n+" "+c.e);c._c=colorsOf(c);c._b=manaBucket(c);c._p=brlOf(c.p)});
+var byId={};DATA.forEach(function(c){byId[c.i]=c});
+
+/* ---------- filter chips ---------- */
+function count(fn){var o={};DATA.forEach(function(c){var k=fn(c);(Array.isArray(k)?k:[k]).forEach(function(x){o[x]=(o[x]||0)+1})});return o}
+function mkChips(el,key,items,cnt){
+  var box=$(el);box.textContent="";
+  items.forEach(function(it){
+    var v=it[0],label=it[1];
+    var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed","false");b.dataset.k=key;b.dataset.v=v;
+    if(key==="color"){var d=document.createElement("span");d.className="dot "+v;b.appendChild(d)}
+    b.appendChild(document.createTextNode(label));
+    var n=cnt[v];if(n!=null){var i=document.createElement("i");i.textContent=n;b.appendChild(i)}
+    box.appendChild(b);
+  });
+}
+function initFilters(){
+  var ct=count(function(c){return c.ty}),cc=count(function(c){return c._c}),cm=count(function(c){return c._b}),cr=count(function(c){return c.r}),cf=count(function(c){return c.f?"foil":"normal"});
+  mkChips("#fType","type",TYPES.filter(function(t){return ct[t]}).map(function(t){return[t,t]}),ct);
+  mkChips("#fColor","color",COLORS.map(function(c){return[c[0],c[1]]}),cc);
+  mkChips("#fMana","mana",MANA.map(function(m){return[m,m===7?"7+":String(m)]}),cm);
+  mkChips("#fRar","rar",RAR.filter(function(t){return cr[t]}).map(function(t){return[t,t]}),cr);
+  mkChips("#fFoil","foil",[["normal","Normal"],["foil","Foil"]],cf);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".chip[data-k]");if(!b||b.parentNode.id==="active")return;
+  var k=b.dataset.k,v=b.dataset.v,on=b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed",on);if(on)F[k][v]=1;else delete F[k][v];
+  shown=PAGE;render();
+});
+
+/* ---------- filtering ---------- */
+function any(o){return Object.keys(o).length>0}
+function match(c){
+  if(F.q){var parts=F.q.split(/\s+/);for(var i=0;i<parts.length;i++)if(c._s.indexOf(parts[i])<0)return false}
+  if(any(F.type)&&!F.type[c.ty])return false;
+  if(any(F.color)){var ok=false;for(var j=0;j<c._c.length;j++)if(F.color[c._c[j]]){ok=true;break}if(!ok)return false}
+  if(any(F.mana)&&!F.mana[c._b])return false;
+  if(any(F.rar)&&!F.rar[c.r])return false;
+  if(any(F.foil)&&!F.foil[c.f?"foil":"normal"])return false;
+  if(F.min!=null||F.max!=null){if(c._p==null)return false;if(F.min!=null&&c._p<F.min)return false;if(F.max!=null&&c._p>F.max)return false}
+  return true;
+}
+function sorter(){
+  var nm=function(a,b){return a.e.localeCompare(b.e)||a.n.localeCompare(b.n)};
+  if(sort==="pdesc")return function(a,b){return (b._p==null?-1:b._p)-(a._p==null?-1:a._p)||nm(a,b)};
+  if(sort==="pasc")return function(a,b){return (a._p==null?1e9:a._p)-(b._p==null?1e9:b._p)||nm(a,b)};
+  if(sort==="cmcasc")return function(a,b){return a.m-b.m||nm(a,b)};
+  if(sort==="cmcdesc")return function(a,b){return b.m-a.m||nm(a,b)};
+  return nm;
+}
+
+/* ---------- render grid ---------- */
+var view=[];
+function render(){
+  view=DATA.filter(match).sort(sorter());
+  var total=view.reduce(function(s,c){return s+c.q},0);
+  $("#count").textContent=view.length+" de "+DATA.length+" cartas ("+total+" unidades)";
+  var g=$("#grid");g.textContent="";
+  var frag=document.createDocumentFragment();
+  view.slice(0,shown).forEach(function(c){frag.appendChild(cardEl(c))});
+  g.appendChild(frag);
+  $("#empty").hidden=view.length>0;
+  $("#more").hidden=view.length<=shown;
+  if(view.length>shown)$("#more").textContent="Mostrar mais ("+(view.length-shown)+" restantes)";
+  renderActive();
+}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function cardEl(c){
+  var art=el("article","card");art.dataset.id=c.i;
+  var b=el("button","imgb");b.type="button";b.dataset.open=c.i;b.setAttribute("aria-label","Ver detalhes de "+c.n);
+  var im=document.createElement("img");im.loading="lazy";im.decoding="async";im.alt=c.n;im.src=img(c,"small");b.appendChild(im);
+  if(c.f)b.appendChild(el("span","tag foil","Foil"));
+  if(c.q>1)b.appendChild(el("span","tag qty",c.q+" un."));
+  art.appendChild(b);
+  var nm=el("div","cname",c.n);art.appendChild(nm);
+  if(c.e!==c.n)art.appendChild(el("div","csub",c.e));
+  art.appendChild(el("div","meta")).append(el("span","",c.ty),el("span","",c.s+" #"+c.c),el("span","",c.f?"Foil":""));
+  var pr=el("div","prow"),p=el("div","price"+(c._p==null?" none":""));
+  if(c._p==null){p.appendChild(el("b","","Sem preço"))}else{p.appendChild(el("b","",brl.format(c._p)));p.appendChild(el("s","",usdF.format(c.p)+" TCGplayer"))}
+  pr.appendChild(p);
+  var add=el("button","add");add.type="button";add.dataset.add=c.i;add.setAttribute("aria-label","Adicionar "+c.n+" ao carrinho");
+  add.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  if(c._p==null||(cart[c.i]||0)>=c.q)add.disabled=true;
+  pr.appendChild(add);art.appendChild(pr);
+  return art;
+}
+function renderActive(){
+  var a=$("#active");a.textContent="";
+  function add(k,v,label){var b=el("button","chip",label+" ×");b.type="button";b.dataset.rm=k+"|"+v;a.appendChild(b)}
+  Object.keys(F.type).forEach(function(v){add("type",v,v)});
+  Object.keys(F.color).forEach(function(v){add("color",v,COLORS.filter(function(c){return c[0]===v})[0][1])});
+  Object.keys(F.mana).forEach(function(v){add("mana",v,"Mana "+(v==="7"?"7+":v))});
+  Object.keys(F.rar).forEach(function(v){add("rar",v,v)});
+  Object.keys(F.foil).forEach(function(v){add("foil",v,v==="foil"?"Foil":"Normal")});
+  if(F.min!=null||F.max!=null)add("price","x","Preço "+(F.min!=null?"de "+brl.format(F.min):"")+(F.max!=null?" até "+brl.format(F.max):""));
+}
+$("#active").addEventListener("click",function(e){
+  var b=e.target.closest("[data-rm]");if(!b)return;
+  var p=b.dataset.rm.split("|");
+  if(p[0]==="price"){F.min=F.max=null;$("#pMin").value="";$("#pMax").value=""}
+  else{delete F[p[0]][p[1]];var c=document.querySelector('.chip[data-k="'+p[0]+'"][data-v="'+p[1]+'"]');if(c)c.setAttribute("aria-pressed","false")}
+  shown=PAGE;render();
+});
+$("#clear").addEventListener("click",function(){
+  F={q:F.q,type:{},color:{},mana:{},rar:{},foil:{},min:null,max:null};
+  $("#pMin").value="";$("#pMax").value="";
+  document.querySelectorAll(".chip[data-k]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  shown=PAGE;render();
+});
+var qt;$("#q").addEventListener("input",function(e){clearTimeout(qt);var v=e.target.value;qt=setTimeout(function(){F.q=norm(v).trim();shown=PAGE;render()},120)});
+function num(v){var n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>=0?n:null}
+var pt;function pr(){clearTimeout(pt);pt=setTimeout(function(){F.min=num($("#pMin").value);F.max=num($("#pMax").value);shown=PAGE;render()},200)}
+$("#pMin").addEventListener("input",pr);$("#pMax").addEventListener("input",pr);
+$("#sort").addEventListener("change",function(e){sort=e.target.value;shown=PAGE;render()});
+$("#more").addEventListener("click",function(){shown+=PAGE;render()});
+
+/* ---------- cart ---------- */
+var KEY="mtg_shop_cart_v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.keys(o).forEach(function(k){var c=byId[k];if(c&&c._p!=null&&o[k]>0)cart[k]=Math.min(o[k],c.q)})}catch(e){}}
+function cartTotals(){var n=0,t=0,u=0;Object.keys(cart).forEach(function(k){var c=byId[k];n+=cart[k];t+=cart[k]*c._p;u+=cart[k]*c.p});return{n:n,t:Math.round(t*100)/100,u:u}}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},1800)}
+function setQty(id,q){
+  var c=byId[id];if(!c)return;q=Math.max(0,Math.min(q,c.q));
+  if(q)cart[id]=q;else delete cart[id];
+  save();renderCart();syncAdd(id);
+}
+function syncAdd(id){var c=byId[id];document.querySelectorAll('[data-add="'+id+'"]').forEach(function(b){if(c)b.disabled=c._p==null||(cart[id]||0)>=c.q})}
+function renderCart(){
+  var T=cartTotals();
+  $("#badge").textContent=T.n;$("#topTot").textContent=brl.format(T.t);
+  $("#total").textContent=brl.format(T.t);$("#totalUsd").textContent=T.n?usdF.format(T.u)+" no TCGplayer":"";
+  var ul=$("#items");ul.textContent="";
+  var ids=Object.keys(cart);
+  if(!ids.length){var li=el("li","empty","Seu carrinho está vazio. Toque no + de uma carta para adicionar.");ul.appendChild(li)}
+  ids.forEach(function(k){
+    var c=byId[k],li=el("li","it");
+    var im=document.createElement("img");im.src=img(c,"small");im.alt="";im.loading="lazy";li.appendChild(im);
+    var mid=el("div");mid.appendChild(el("div","nm",c.n));
+    mid.appendChild(el("div","sb",c.s+" #"+c.c+(c.f?" · Foil":"")+" · "+(c.k||"")));
+    var qc=el("div","qtyc"),m=el("button","","−"),o=document.createElement("output"),p=el("button","","+");
+    m.type=p.type="button";m.setAttribute("aria-label","Diminuir quantidade");p.setAttribute("aria-label","Aumentar quantidade");
+    m.dataset.dec=k;p.dataset.inc=k;o.textContent=cart[k];p.disabled=cart[k]>=c.q;
+    qc.append(m,o,p);mid.appendChild(qc);
+    var rt=el("div","lp");rt.appendChild(el("span","",brl.format(c._p*cart[k])));
+    var rm=el("button","rm","remover");rm.type="button";rm.dataset.del=k;rt.appendChild(rm);
+    li.append(mid,rt);li.insertBefore(im,mid);ul.appendChild(li);
+  });
+  $("#wa").disabled=!ids.length;$("#copy").disabled=!ids.length;$("#empt").hidden=!ids.length;
+  $("#wa").hidden=!CFG.whatsapp;
+  $("#cartNote").textContent=ids.length?"Confira a lista e envie o pedido. Confirmo a disponibilidade e o valor final por mensagem.":"";
+}
+function orderText(){
+  var T=cartTotals(),L=["Olá! Quero estas cartas do catálogo:",""];
+  Object.keys(cart).forEach(function(k){var c=byId[k];L.push(cart[k]+"x "+c.e+(c.n!==c.e?" ("+c.n+")":"")+" ["+c.s+" #"+c.c+(c.f?" foil":"")+", "+(c.k||"")+"] - "+brl.format(c._p*cart[k]))});
+  L.push("","Total: "+brl.format(T.t)+" ("+T.n+" cartas)");
+  return L.join("\n");
+}
+document.addEventListener("click",function(e){
+  var t;
+  if((t=e.target.closest("[data-add]"))){var id=t.dataset.add,c=byId[id];if(t.disabled)return;setQty(id,(cart[id]||0)+1);toast(c.n+" no carrinho");return}
+  if((t=e.target.closest("[data-inc]"))){setQty(t.dataset.inc,(cart[t.dataset.inc]||0)+1);return}
+  if((t=e.target.closest("[data-dec]"))){setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1);return}
+  if((t=e.target.closest("[data-del]"))){setQty(t.dataset.del,0);return}
+  if((t=e.target.closest("[data-open]"))){openModal(t.dataset.open);return}
+});
+$("#empt").addEventListener("click",function(){var ids=Object.keys(cart);cart={};save();renderCart();ids.forEach(syncAdd)});
+$("#copy").addEventListener("click",function(){
+  var txt=orderText();
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Lista copiada")}catch(e){toast("Não consegui copiar")}ta.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast("Lista copiada")},fb);else fb();
+});
+$("#wa").addEventListener("click",function(){
+  var n=String(CFG.whatsapp||"").replace(/\D/g,"");if(!n){toast("WhatsApp não configurado");return}
+  window.open("https://wa.me/"+n+"?text="+encodeURIComponent(orderText()),"_blank","noopener");
+});
+
+/* ---------- drawer / filters / modal ---------- */
+function openD(on){$("#drawer").classList.toggle("on",on);$("#drawer").setAttribute("aria-hidden",!on);scrim()}
+function openF(on){$("#filters").classList.toggle("on",on);$("#fhead").style.display=on?"flex":"none";scrim()}
+function scrim(){$("#scrim").classList.toggle("on",$("#drawer").classList.contains("on")||$("#filters").classList.contains("on"))}
+$("#openC").addEventListener("click",function(){openD(true)});
+$("#closeC").addEventListener("click",function(){openD(false)});
+$("#openF").addEventListener("click",function(){openF(true)});
+$("#closeF").addEventListener("click",function(){openF(false)});
+$("#scrim").addEventListener("click",function(){openD(false);openF(false)});
+function openModal(id){
+  var c=byId[id],b=$("#mbox");b.textContent="";
+  var im=document.createElement("img");im.src=img(c,"normal");im.alt=c.n;b.appendChild(im);
+  var r=el("div");r.appendChild(el("h2","",c.n));if(c.e!==c.n)r.appendChild(el("div","csub",c.e));
+  var dl=document.createElement("dl");
+  function row(k,v){if(v==null||v==="")return;dl.appendChild(el("dt","",k));dl.appendChild(el("dd","",v))}
+  row("Tipo",c.tl);row("Coleção",c.s.toUpperCase()+" #"+c.c);row("Raridade",c.r);row("Custo de mana",c.mc||String(c.m));
+  row("Condição",c.k);row("Acabamento",c.f?"Foil":"Normal");row("Em estoque",c.q+" un.");
+  row("Preço",c._p==null?"Sem preço no TCGplayer":brl.format(c._p)+" ("+usdF.format(c.p)+")");
+  r.appendChild(dl);
+  var row2=el("div","dfa");
+  var a=el("button","btn primary","Adicionar ao carrinho");a.type="button";a.disabled=c._p==null||(cart[id]||0)>=c.q;a.dataset.add=id;
+  row2.appendChild(a);
+  if(c.t){var l=el("a","btn","Ver no TCGplayer");l.href="https://www.tcgplayer.com/product/"+c.t;l.target="_blank";l.rel="noopener";row2.appendChild(l)}
+  r.appendChild(row2);b.appendChild(r);
+  var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Fechar");x.addEventListener("click",closeModal);b.appendChild(x);
+  $("#modal").classList.add("on");x.focus();
+}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();openD(false);openF(false)}});
+
+/* ---------- boot ---------- */
+$("#priceNote").textContent="Preços baseados no TCGplayer (mercado, em dólar), convertidos a US$ 1 = "+brl.format(RATE)+(CFG.priceDate?". Atualizados em "+CFG.priceDate+".":".");
+initFilters();load();renderCart();render();
+})();
+</script>
+</body>
+</html>
