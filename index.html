@@ -509,7 +509,7 @@ function apply(){
   $("#results").className = VIEW==="list"?"list":"grid";
   more();
   const n=LIST.length, copies=LIST.reduce((s,c)=>s+c.q,0);
-  $("#count").innerHTML = `${n.toLocaleString("pt-BR")} ${n===1?"carta":"cartas"} <span>· ${copies.toLocaleString("pt-BR")} cópias</span>`;
+  $("#count").innerHTML = `${n.toLocaleString("pt-BR")} ${n===1?"carta":"cartas"}`;
   $("#empty").hidden = n>0;
   const tags=activeTags();
   $("#active").innerHTML = tags.map((t,i)=>`<span class="tag">${esc(t.label)}<button data-tag="${i}" aria-label="Remover filtro">✕</button></span>`).join("");
@@ -747,7 +747,7 @@ async function enrich(){
 /* ---------- init ---------- */
 function stats(){
   const vis=CARDS.filter(c=>!c.tk); const sets=new Set(vis.map(c=>c.s)).size;
-  $("#stats").innerHTML=[[vis.length,"cartas únicas"],[vis.reduce((s,c)=>s+c.q,0),"cópias"],[sets,"coleções"]].map(([n,l])=>`<div class="stat"><b>${n.toLocaleString("pt-BR")}</b><span>${l}</span></div>`).join("");
+  $("#stats").innerHTML=[[vis.length,"cartas únicas"],[sets,"coleções"]].map(([n,l])=>`<div class="stat"><b>${n.toLocaleString("pt-BR")}</b><span>${l}</span></div>`).join("");
 }
 async function init(){
   $("#pctTxt").textContent=CONFIG.percentual+"%"; stats(); setView();
