@@ -1,0 +1,38 @@
+name: Atualizar catálogo
+
+on:
+  schedule:
+    - cron: "17 9 * * *"      # 06:17 em Brasília: preços + estoque
+    - cron: "47 10-23,0-2 * * *" # de hora em hora, 07:47 às 23:47: só estoque
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: catalogo
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ler planilha e preços
+        env:
+          PLANILHA_ID: ${{ secrets.PLANILHA_ID }}
+          PRECOS: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *') && '--precos' || '' }}
+        run: python3 scripts/atualizar.py $PRECOS
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add catalogo.json scripts/cartas_conhecidas.json
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza catálogo automaticamente"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
