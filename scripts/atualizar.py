@@ -31,7 +31,9 @@ def baixar(url, corpo=None, tentativas=4):
             if i == tentativas - 1 or (cod and cod != 429 and cod < 500):
                 # não mostra a URL: ela contém o endereço da planilha
                 raise SystemExit("Falha ao baixar dados (HTTP %s)" % (cod or "sem resposta"))
-            time.sleep(65 if cod == 429 else 5 * (i + 1))
+            espera = 65 if cod == 429 else 5 * (i + 1)
+            print("%s: HTTP %s; tento de novo em %d s" % (url.split("/")[2], cod or "sem resposta", espera), flush=True)
+            time.sleep(espera)
 
 
 def scryfall(ids):
@@ -124,6 +126,12 @@ def gravar(caminho, obj, indent=None):
         f.write("\n")
 
 
+COTACOES = [
+    ("https://economia.awesomeapi.com.br/json/last/USD-BRL", lambda d: d["USDBRL"]["bid"]),
+    ("https://open.er-api.com/v6/latest/USD", lambda d: d["rates"]["BRL"]),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--precos", action="store_true")
@@ -200,12 +208,16 @@ def main():
                 p = preco(d, c["f"])
                 c["p"] = p if p is not None else c["p"]
                 c["ek"] = d.get("edhrec_rank")
-        try:
-            v = float(json.loads(baixar("https://economia.awesomeapi.com.br/json/last/USD-BRL"))["USDBRL"]["bid"])
+        for url, ler in COTACOES:
+            try:
+                v = float(ler(json.loads(baixar(url, tentativas=1))))
+            except (SystemExit, KeyError, ValueError):
+                continue
             if 2 < v < 20:
                 cat["cambio"] = round(v, 4)
-        except (SystemExit, KeyError, ValueError):
-            print("Cotação indisponível; mantive a anterior.")
+                break
+        else:
+            print("::warning::Cotação indisponível; mantive a anterior.")
         cat["precos_em"] = agora.isoformat(timespec="minutes")
 
     ordem = {k: i for i, k in enumerate(estoque)}
