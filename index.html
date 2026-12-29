@@ -432,7 +432,7 @@ function brl(usd){
 }
 function recalc(){ CARDS.forEach(c=>{ c.b = brl(c.p); }); }
 function imgUrl(c,size){ const id=c.id; return `https://cards.scryfall.io/${size}/front/${id[0]}/${id[1]}/${id}.jpg`; }
-function haystack(c){ c.h = norm([c.n,c.e,c.s,c.sn,c.tl,c.ct,c.f?"foil":"",COR[c.co]||"",RAR[c.r],c.c].join(" ")); }
+function haystack(c){ c.h = norm([c.alt,c.e,c.s,c.sn,c.tl,c.ct,c.f?"foil":"",COR[c.co]||"",RAR[c.r],c.c].join(" ")); }
 
 /* ---------- estado ---------- */
 const DEF = {q:"",sort:"rel",cor:new Set(),tipo:new Set(),rar:new Set(),set:new Set(),foil:"",lang:"",mvMin:0,mvMax:10,pMin:"",pMax:"",multi:false,tok:false};
@@ -460,7 +460,7 @@ function passes(c, skip){
 }
 function sortList(a){
   const s=F.sort;
-  const byName=(x,y)=>(x.n||x.e).localeCompare(y.n||y.e,"pt-BR",{sensitivity:"base"});
+  const byName=(x,y)=>(x.e).localeCompare(y.e,"pt-BR",{sensitivity:"base"});
   const nullLast=(get,dir)=>(x,y)=>{ const a=get(x), b=get(y); if(a==null&&b==null) return byName(x,y); if(a==null) return 1; if(b==null) return -1; return a===b?byName(x,y):(a-b)*dir; };
   if(s==="pdesc") a.sort(nullLast(c=>c.b,-1));
   else if(s==="pasc") a.sort(nullLast(c=>c.b,1));
@@ -526,12 +526,12 @@ function activeTags(){
 function stepHTML(c){
   const n=CART[c.k]||0;
   if(c.b==null) return `<button class="add" disabled>Sob consulta</button>`;
-  if(!n) return `<button class="add" data-add="${c.i}" aria-label="Adicionar ${esc(c.n||c.e)} ao carrinho">+ Adicionar</button>`;
+  if(!n) return `<button class="add" data-add="${c.i}" aria-label="Adicionar ${esc(c.e)} ao carrinho">+ Adicionar</button>`;
   return `<span class="step"><button data-dec="${c.i}" aria-label="Diminuir">−</button><span>${n}</span><button data-inc="${c.i}" aria-label="Aumentar" ${n>=c.q?"disabled":""}>+</button></span>`;
 }
 function esc(s){ return (s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
 function cardHTML(c){
-  const name=c.n||c.e;
+  const name=c.e;
   const usd = c.p!=null ? `US$ ${c.p.toFixed(2)}` : "";
   const lang = langTxt(c);
   return `<article class="card ${c.f?"foil":""}" data-i="${c.i}">
@@ -597,7 +597,7 @@ function parseDeck(txt){
 }
 function matchDeck(txt){
   const idx=new Map(), put=(s,c)=>{ const k=nkey(s); if(!k) return; const a=idx.get(k); if(!a) idx.set(k,[c]); else if(!a.includes(c)) a.push(c); };
-  CARDS.forEach(c=>{ if(c.tk||c.b==null) return; [c.e,c.n].forEach(s=>{ if(s){ put(s,c); put(s.split(" // ")[0],c); } }); });
+  CARDS.forEach(c=>{ if(c.tk||c.b==null) return; [c.e,c.alt].forEach(s=>{ if(s){ put(s,c); put(s.split(" // ")[0],c); } }); });
   return parseDeck(txt).map(d=>{
     const nota=c=>(d.set===c.s?2:0)+(d.set===c.s&&d.num===c.c?1:0);
     const l=(idx.get(d.k)||(idx.get(nkey(d.name.split("/")[0]))||[])).slice().sort((x,y)=>nota(y)-nota(x)||x.b-y.b);
@@ -619,8 +619,8 @@ function renderDeck(){
   const achou=DECK.filter(d=>d.picks.length), falta=DECK.filter(d=>d.falta>0), pedidas=DECK.reduce((s,d)=>s+d.q,0), tem=pedidas-DECK.reduce((s,d)=>s+d.falta,0);
   $("#deckBody").innerHTML=(achou.length?`<div class="dsum">Temos ${tem.toLocaleString("pt-BR")} de ${cartas(pedidas)} da sua lista</div><p>Escolhemos a versão mais barata. Se a lista indica a edição, ela tem prioridade.</p>`:DECK.some(d=>d.noCar)?`<div class="dsum">O que temos dessa lista já está no seu carrinho</div>`:`<div class="dsum">Não temos nenhuma carta dessa lista agora</div><p>Confira se há uma carta por linha, com o nome completo.</p>`)
     +achou.map(d=>{ const di=DECK.indexOf(d), c=CARDS[d.picks[0].i], tq=d.picks.reduce((s,p)=>s+p.q,0);
-      return `<label class="drow"><input type="checkbox" data-di="${di}" ${d.on?"checked":""} aria-label="Incluir ${esc(c.n||c.e)}"><span class="th"><img loading="lazy" alt="" src="${imgUrl(c,"small")}" onerror="this.remove()"></span>
-        <span><span class="t1">${tq}× ${esc(c.n||c.e)}</span><br><span class="t2">${d.picks.map(p=>{const x=CARDS[p.i];return `${d.picks.length>1?p.q+"× ":""}${esc(x.s)} #${esc(x.c)}${x.f?" Foil":""}${x.lg?" "+langTxt(x):""} · ${BRL.format(x.b)}`;}).join("<br>")}${d.falta?` <span class="part">· faltam ${d.falta}</span>`:""}</span></span>
+      return `<label class="drow"><input type="checkbox" data-di="${di}" ${d.on?"checked":""} aria-label="Incluir ${esc(c.e)}"><span class="th"><img loading="lazy" alt="" src="${imgUrl(c,"small")}" onerror="this.remove()"></span>
+        <span><span class="t1">${tq}× ${esc(c.e)}</span><br><span class="t2">${d.picks.map(p=>{const x=CARDS[p.i];return `${d.picks.length>1?p.q+"× ":""}${esc(x.s)} #${esc(x.c)}${x.f?" Foil":""}${x.lg?" "+langTxt(x):""} · ${BRL.format(x.b)}`;}).join("<br>")}${d.falta?` <span class="part">· faltam ${d.falta}</span>`:""}</span></span>
         <b class="v">${BRL.format(d.picks.reduce((s,p)=>s+CARDS[p.i].b*p.q,0))}</b></label>`; }).join("")
     +(falta.length?`<div class="dmiss"><h3>Não temos agora (${falta.reduce((s,d)=>s+d.falta,0).toLocaleString("pt-BR")})</h3><ul>${falta.map(d=>`<li>${d.falta} ${esc(d.name)}${d.noCar?" (o que temos já está no carrinho)":""}</li>`).join("")}</ul><button class="btn" data-dcopiar>Copiar o que falta</button></div>`:"");
   $("#deckBody").scrollTop=0; renderDeckAct();
@@ -670,7 +670,7 @@ function renderCart(){
   $("#cartQty").textContent = n?`(${n} ${n===1?"carta":"cartas"})`:"";
   $("#cartBody").innerHTML = items.length? items.map(({c,q})=>`<div class="line">
       <div class="th"><img loading="lazy" alt="" src="${imgUrl(c,"small")}" onerror="this.remove()"></div>
-      <div><div class="t1">${esc(c.n||c.e)}</div><div class="t2">${esc(c.s)} #${esc(c.c)}${c.f?" · Foil":""} · ${BRL.format(c.b||0)} cada</div></div>
+      <div><div class="t1">${esc(c.e)}</div><div class="t2">${esc(c.s)} #${esc(c.c)}${c.f?" · Foil":""} · ${BRL.format(c.b||0)} cada</div></div>
       <div class="rt"><b>${BRL.format((c.b||0)*q)}</b><span class="step"><button data-cdec="${c.i}" aria-label="Diminuir">−</button><span>${q}</span><button data-cinc="${c.i}" aria-label="Aumentar" ${q>=c.q?"disabled":""}>+</button></span><button class="rm" data-crm="${c.i}">Remover</button></div>
     </div>`).join("") : `<div class="empty" style="padding:40px 10px"><h3>Carrinho vazio</h3><p>Adicione cartas para montar o pedido.</p></div>`;
   $("#cartFoot").style.display = items.length?"flex":"none";
@@ -681,7 +681,7 @@ function orderText(){
   const items=cartItems(); const nome=$("#cliente").value.trim();
   const total=items.reduce((s,x)=>s+(x.c.b||0)*x.q,0);
   const L=[`Olá! Quero comprar estas cartas no ${CONFIG.loja}:`,""];
-  items.forEach(({c,q})=>L.push(`${q}x ${c.n||c.e} (${c.s} #${c.c}${c.f?", Foil":""}) — ${BRL.format((c.b||0)*q)}`));
+  items.forEach(({c,q})=>L.push(`${q}x ${c.e} (${c.s} #${c.c}${c.f?", Foil":""}) — ${BRL.format((c.b||0)*q)}`));
   L.push("",`Total: ${BRL.format(total)}`);
   if(nome) L.push(`Nome: ${nome}`);
   return L.join("\n");
@@ -699,8 +699,8 @@ function renderModal(i){
   $("#mbox").innerHTML=`<button class="xbtn mclose" id="mclose" aria-label="Fechar">✕</button>
     <div class="big ${c.f?"foil":""}"><img alt="${esc(c.e)}" src="${imgUrl(c,"large")}" onerror="this.remove()"></div>
     <div>
-      <h2 id="mTitle">${esc(c.n||c.e)}</h2>
-      <div class="en">${c.n?esc(c.e)+" · ":""}${esc(c.sn)} (${esc(c.s)}) #${esc(c.c)}</div>
+      <h2 id="mTitle">${esc(c.e)}</h2>
+      <div class="en">${esc(c.sn)} (${esc(c.s)}) #${esc(c.c)}</div>
       <div class="bigprice">${c.b!=null?BRL.format(c.b):"Sob consulta"}</div>
       <div class="note" style="margin-top:4px">${c.p!=null?`TCGPlayer ${USD.format(c.p)} × R$ ${FX.rate.toFixed(2).replace(".",",")}${CONFIG.percentual!==100?` × ${CONFIG.percentual}%`:""}`:"Sem preço disponível no momento"}</div>
       <dl class="facts">
@@ -778,8 +778,8 @@ $("#scrim").onclick=()=>{ openDrawer(false); openFilters(false); closeModal(); }
 $("#modal").addEventListener("click",e=>{
   if(e.target===$("#modal")||e.target.closest("#mclose")) return closeModal();
   const i=+$("#modal").dataset.i;
-  if(e.target.closest("[data-share]")){ const c=CARDS[i], url=cardUrl(c), title=`${c.n||c.e} · ${CONFIG.loja}`;
-    if(navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({title,text:`${c.n||c.e} (${c.s} #${c.c}${c.f?", Foil":""})${c.b!=null?" por "+BRL.format(c.b):""}`,url}).catch(()=>{}); else copiar(url,"Link copiado"); }
+  if(e.target.closest("[data-share]")){ const c=CARDS[i], url=cardUrl(c), title=`${c.e} · ${CONFIG.loja}`;
+    if(navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({title,text:`${c.e} (${c.s} #${c.c}${c.f?", Foil":""})${c.b!=null?" por "+BRL.format(c.b):""}`,url}).catch(()=>{}); else copiar(url,"Link copiado"); }
   else if(e.target.closest("[data-madd]")){ setQty(i,1); toast("Adicionado ao carrinho"); }
   else if(e.target.closest("[data-plus]")) setQty(i,(CART[CARDS[i].k]||0)+1);
   else if(e.target.closest("[data-minus]")) setQty(i,(CART[CARDS[i].k]||0)-1);
@@ -816,7 +816,7 @@ async function init(){
   try{ const r=await fetch("catalogo.json"); if(!r.ok) throw new Error(r.status); d=await r.json(); }
   catch(e){ $("#count").textContent=""; $("#results").className=""; $("#results").innerHTML=`<div class="empty"><h3>Não foi possível carregar as cartas</h3><p>Verifique sua conexão e tente de novo.</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; return; }
   SETS=d.sets; CARDS=d.cartas; if(d.cambio) FX.rate=d.cambio;
-  CARDS.forEach((c,i)=>{ c.i=i; c.k=c.id+"|"+c.f; c.sn=(SETS[c.s]||{}).n||c.s; haystack(c); BYSLUG.set(slug(c),c); });
+  CARDS.forEach((c,i)=>{ c.i=i; c.alt=c.n; /* nome impresso: só para busca */ c.k=c.id+"|"+c.f; c.sn=(SETS[c.s]||{}).n||c.s; haystack(c); BYSLUG.set(slug(c),c); });
   recalc(); stats(); ajustarCarrinho(); loadHash(); apply(); renderCart();
   $("#live").className="live ok";
   $("#liveTxt").textContent=`Preços do TCGPlayer atualizados em ${new Date(d.precos_em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}`;
